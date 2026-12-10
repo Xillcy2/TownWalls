@@ -1,0 +1,59 @@
+data      loaded in 12573 ms
+mods      running the code of TownWalls
+mod       TownWalls: SELF TEST on: SelfTest { ShutAt = -1, AutoAt = -1, Every = 60, BreakAt = 60, GateBreakAt = -1, WallsOffAt = 150, RebuildDays = 0.002, IgnorePlayer = False, BreakTown = Bad Teeth }
+mod       TownWalls: ready 0.3.0: shades on, strength 1, by town, burnt ruins on, new gates at night: like the town's gates, raid lockdown off, gate labels on, gate repair on, breakable walls on, rebuild after 2 days, collision fallback on; 23 towns, 1952 wall pieces (853 new, 18 gates); breakable walls: 260 of 853 new pieces breakable (575 without rubble art, 18 gates); settings: page with sections; on: wall shades, collision fallback, gate lock rounds, gate labels, level view and collision repair, console command 'townwalls', wall sites hidden while whole, only the town's enemies break its walls, gate keeper and town watch; off: none
+mod       TownWalls: loaded from TownWalls (TownWalls)
+mod       TownWalls: breakable walls: 260 pieces registered
+mod       TownWalls: selftest tick 0 (game hour 53.017): 0 new gates loaded; held 0; walls 260 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 60: break 24.27:255-TownWalls-INGAME (Defensive Wall III, Bad Teeth, owner The Holy Nation, health 3.00/3)
+mod       TownWalls: selftest: no character that is not the town's enemy is loaded
+mod       TownWalls: selftest: no enemy of the town is loaded: broke 24.27:255-TownWalls-INGAME (Defensive Wall III, Bad Teeth)
+mod       TownWalls: selftest tick 60: 1 piece(s) of Bad Teeth broke (player near: False)
+mod       TownWalls: selftest tick 60 (game hour 53.035): 0 new gates loaded; held 0; walls 260 registered, 1 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; 24.27:255-TownWalls-INGAME broken 0.00/3, 0.000 h, due in 0.048 h
+mod       TownWalls: selftest tick 120 (game hour 53.053): 0 new gates loaded; held 0; walls 260 registered, 1 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; 24.27:255-TownWalls-INGAME broken 0.00/3, 0.018 h, due in 0.030 h
+mod       TownWalls: breakable walls switched off: 260 pieces taken away, every new wall whole
+mod       TownWalls: selftest tick 180 (game hour 53.072): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 240 (game hour 53.090): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 300 (game hour 53.108): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 360 (game hour 53.127): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 420 (game hour 53.145): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 480 (game hour 53.163): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 540 (game hour 53.182): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: breakable walls: 260 pieces registered
+mod       TownWalls: selftest tick 0 (game hour 53.017): 0 new gates loaded; held 0; walls 260 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 60: break 24.27:255-TownWalls-INGAME (Defensive Wall III, Bad Teeth, owner The Holy Nation, health 3.00/3)
+mod       TownWalls: selftest: no character that is not the town's enemy is loaded
+mod       TownWalls: selftest: no enemy of the town is loaded: broke 24.27:255-TownWalls-INGAME (Defensive Wall III, Bad Teeth)
+mod       TownWalls: selftest tick 60: 1 piece(s) of Bad Teeth broke (player near: False)
+mod       TownWalls: selftest tick 60 (game hour 53.035): 0 new gates loaded; held 0; walls 260 registered, 1 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; 24.27:255-TownWalls-INGAME broken 0.00/3, 0.000 h, due in 0.048 h
+mod       TownWalls: selftest tick 120 (game hour 53.053): 0 new gates loaded; held 0; walls 260 registered, 1 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; 24.27:255-TownWalls-INGAME broken 0.00/3, 0.018 h, due in 0.030 h
+mod       TownWalls: breakable walls switched off: 260 pieces taken away, every new wall whole
+mod       TownWalls: selftest tick 180 (game hour 53.072): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 240 (game hour 53.090): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 300 (game hour 53.108): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 360 (game hour 53.127): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 420 (game hour 53.145): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 480 (game hour 53.163): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 540 (game hour 53.182): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: breakable walls: 260 pieces registered
+mod       TownWalls: selftest tick 0 (game hour 53.017): 0 new gates loaded; held 0; walls 260 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 60: break 24.27:255-TownWalls-INGAME (Defensive Wall III, Bad Teeth, owner The Holy Nation, health 3.00/3)
+mod       TownWalls: selftest: no character that is not the town's enemy is loaded
+mod       TownWalls: selftest: no enemy of the town is loaded: broke 24.27:255-TownWalls-INGAME (Defensive Wall III, Bad Teeth)
+mod       TownWalls: selftest tick 60: 1 piece(s) of Bad Teeth broke (player near: False)
+mod       TownWalls: selftest tick 60 (game hour 53.035): 0 new gates loaded; held 0; walls 260 registered, 1 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; 24.27:255-TownWalls-INGAME broken 0.00/3, 0.000 h, due in 0.048 h
+mod       TownWalls: selftest tick 120 (game hour 53.053): 0 new gates loaded; held 0; walls 260 registered, 1 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; 24.27:255-TownWalls-INGAME broken 0.00/3, 0.018 h, due in 0.030 h
+mod       TownWalls: breakable walls switched off: 260 pieces taken away, every new wall whole
+mod       TownWalls: selftest tick 180 (game hour 53.072): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 240 (game hour 53.090): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 300 (game hour 53.108): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 360 (game hour 53.127): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 420 (game hour 53.145): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 480 (game hour 53.163): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+mod       TownWalls: selftest tick 540 (game hour 53.182): 0 new gates loaded; held 0; walls 0 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had
+world     0 characters at the end of a run
+warning   under 64 characters the parallel phases run as one partition: thread mistakes cannot show; use a busier save
+ok        one thread, twice: every tick agrees
+ok        1 against 2 threads: every tick agrees
+PASS      600 ticks agree run to run and across thread counts
+EXIT=0 

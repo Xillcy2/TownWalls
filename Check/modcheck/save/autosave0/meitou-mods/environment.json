@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "gameVersion": "v0.17.5-nightly.20261112.2",
+  "mods": [
+    {
+      "id": "KuoCode",
+      "name": "Kenshi Ultimate Overhaul"
+    }
+  ]
+}

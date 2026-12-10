@@ -1,0 +1,5 @@
+report 60
+break 60
+breaktown Bad Teeth
+wallsoff 150
+rebuild 0.002

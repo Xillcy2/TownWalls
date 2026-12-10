@@ -1,0 +1,46 @@
+data      loaded in 8655 ms
+mods      running the code of TownWalls
+mod       TownWalls: SELF TEST on: SelfTest { ShutAt = -1, AutoAt = -1, Every = 60, BreakAt = 60, GateBreakAt = 90, WallsOffAt = -1, RebuildDays = 0.002, IgnorePlayer = False, BreakTown = The Hub }
+mod       TownWalls: ready 0.4.0: shades on, strength 1, by town, burnt ruins on, new gates at night: like the town's gates, raid lockdown off, gate labels on, gate repair on, breakable walls on, rebuild after 2 days; 23 towns, 1952 wall pieces (853 new, 18 gates); breakable walls: 260 of 853 new pieces breakable (575 without rubble art, 18 gates); on: wall shades, gate lock rounds, gate labels, level view, console command 'townwalls', wall sites hidden while whole, only the town's enemies break its walls, gate keeper and town watch; off: none
+mod       TownWalls: loaded from TownWalls (TownWalls)
+mod       TownWalls: breakable walls: 260 pieces registered
+mod       TownWalls: selftest tick 0 (game hour 53.017): 0 new gates loaded; held 0; walls 260 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; rounds refused 0
+mod       TownWalls: selftest tick 60: break 20.32:36-TownWalls-INGAME (Makeshift Wall, The Hub, owner Holy Nation Outlaws, health 1.00/1)
+mod       TownWalls: selftest: no character that is not the town's enemy is loaded
+mod       TownWalls: selftest: no enemy of the town is loaded: broke 20.32:36-TownWalls-INGAME (Makeshift Wall, The Hub)
+mod       TownWalls: selftest tick 60: 1 piece(s) of The Hub broke (player near: False)
+mod       TownWalls: selftest tick 60 (game hour 53.035): 0 new gates loaded; held 0; walls 260 registered, 1 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; rounds refused 0; 20.32:36-TownWalls-INGAME broken 0.00/1, 0.000 h, due in 0.048 h
+mod       TownWalls: order gatebreak *: 0 doors of loaded new gates broken
+mod       TownWalls: selftest tick 120 (game hour 53.053): 0 new gates loaded; held 0; walls 260 registered, 1 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; rounds refused 0; 20.32:36-TownWalls-INGAME broken 0.00/1, 0.018 h, due in 0.030 h
+mod       TownWalls: selftest tick 180 (game hour 53.072): 0 new gates loaded; held 0; walls 260 registered, 1 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; rounds refused 0; 20.32:36-TownWalls-INGAME broken 0.00/1, 0.037 h, due in 0.011 h
+mod       TownWalls: selftest tick 240: 1 piece(s) rebuilt
+mod       TownWalls: selftest tick 240 (game hour 53.090): 0 new gates loaded; held 0; walls 260 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; rounds refused 0
+mod       TownWalls: breakable walls: 260 pieces registered
+mod       TownWalls: selftest tick 0 (game hour 53.017): 0 new gates loaded; held 0; walls 260 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; rounds refused 0
+mod       TownWalls: selftest tick 60: break 20.32:36-TownWalls-INGAME (Makeshift Wall, The Hub, owner Holy Nation Outlaws, health 1.00/1)
+mod       TownWalls: selftest: no character that is not the town's enemy is loaded
+mod       TownWalls: selftest: no enemy of the town is loaded: broke 20.32:36-TownWalls-INGAME (Makeshift Wall, The Hub)
+mod       TownWalls: selftest tick 60: 1 piece(s) of The Hub broke (player near: False)
+mod       TownWalls: selftest tick 60 (game hour 53.035): 0 new gates loaded; held 0; walls 260 registered, 1 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; rounds refused 0; 20.32:36-TownWalls-INGAME broken 0.00/1, 0.000 h, due in 0.048 h
+mod       TownWalls: order gatebreak *: 0 doors of loaded new gates broken
+mod       TownWalls: selftest tick 120 (game hour 53.053): 0 new gates loaded; held 0; walls 260 registered, 1 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; rounds refused 0; 20.32:36-TownWalls-INGAME broken 0.00/1, 0.018 h, due in 0.030 h
+mod       TownWalls: selftest tick 180 (game hour 53.072): 0 new gates loaded; held 0; walls 260 registered, 1 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; rounds refused 0; 20.32:36-TownWalls-INGAME broken 0.00/1, 0.037 h, due in 0.011 h
+mod       TownWalls: selftest tick 240: 1 piece(s) rebuilt
+mod       TownWalls: selftest tick 240 (game hour 53.090): 0 new gates loaded; held 0; walls 260 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; rounds refused 0
+mod       TownWalls: breakable walls: 260 pieces registered
+mod       TownWalls: selftest tick 0 (game hour 53.017): 0 new gates loaded; held 0; walls 260 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; rounds refused 0
+mod       TownWalls: selftest tick 60: break 20.32:36-TownWalls-INGAME (Makeshift Wall, The Hub, owner Holy Nation Outlaws, health 1.00/1)
+mod       TownWalls: selftest: no character that is not the town's enemy is loaded
+mod       TownWalls: selftest: no enemy of the town is loaded: broke 20.32:36-TownWalls-INGAME (Makeshift Wall, The Hub)
+mod       TownWalls: selftest tick 60: 1 piece(s) of The Hub broke (player near: False)
+mod       TownWalls: selftest tick 60 (game hour 53.035): 0 new gates loaded; held 0; walls 260 registered, 1 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; rounds refused 0; 20.32:36-TownWalls-INGAME broken 0.00/1, 0.000 h, due in 0.048 h
+mod       TownWalls: order gatebreak *: 0 doors of loaded new gates broken
+mod       TownWalls: selftest tick 120 (game hour 53.053): 0 new gates loaded; held 0; walls 260 registered, 1 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; rounds refused 0; 20.32:36-TownWalls-INGAME broken 0.00/1, 0.018 h, due in 0.030 h
+mod       TownWalls: selftest tick 180 (game hour 53.072): 0 new gates loaded; held 0; walls 260 registered, 1 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; rounds refused 0; 20.32:36-TownWalls-INGAME broken 0.00/1, 0.037 h, due in 0.011 h
+mod       TownWalls: selftest tick 240: 1 piece(s) rebuilt
+mod       TownWalls: selftest tick 240 (game hour 53.090): 0 new gates loaded; held 0; walls 260 registered, 0 broken, 0 damaged; 0 gates to repair; gate codes not known (no labelling here): raid lockdown keeps what it had; rounds refused 0
+world     0 characters at the end of a run
+warning   under 64 characters the parallel phases run as one partition: thread mistakes cannot show; use a busier save
+ok        one thread, twice: every tick agrees
+ok        1 against 2 threads: every tick agrees
+PASS      300 ticks agree run to run and across thread counts

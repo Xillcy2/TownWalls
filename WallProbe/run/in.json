@@ -1,0 +1,22 @@
+{
+ "pieces": [
+  {
+   "key": "24.27:292-TownWalls-INGAME",
+   "side": 150,
+   "town": "Bad Teeth",
+   "record": "2916-Walls2.mod"
+  },
+  {
+   "key": "20.32:89-TownWalls-INGAME",
+   "side": 150,
+   "town": "The Hub",
+   "record": "3005-Walls.mod"
+  },
+  {
+   "key": "21.42:432-TownWalls-INGAME",
+   "side": 150,
+   "town": "Shark",
+   "record": "51841-Newwworld.mod"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "TownWalls",
+  "apiVersion": 3,
+  "version": "0.5.0",
+  "gameVersion": ">=0.25.1",
+  "assemblies": [
+    "TownWalls.dll"
+  ],
+  "entry": "TownWalls.TownWallsMod"
+}

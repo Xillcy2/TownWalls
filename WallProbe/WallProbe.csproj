@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Town Walls: the world as MeitouClient's own code sees it (towns, every building's collision footprint, town membership, housing,
+       the ground under wall ends) and the navmesh walk through the new gates. Read-only tool, never shipped. Built and run by
+       Kenshi Modding/MeitouClient Notes/town-walls/gen/probe.sh with the private .NET 11 SDK (MeitouMods\_sdk\dotnet11).
+       The navmesh gatherer is internal: Meitou.Simulation is publicized for this tool only (as the World patch's moveprobe). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Meitou.Core"><HintPath>$(GameDir)\Meitou.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Meitou.Data"><HintPath>$(GameDir)\Meitou.Data.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Meitou.Simulation"><HintPath>$(GameDir)\Meitou.Simulation.dll</HintPath><Private>false</Private></Reference>
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.2" PrivateAssets="all" />
+    <Publicize Include="Meitou.Simulation" />
+    <Publicize Include="Meitou.Data" />
+  </ItemGroup>
+</Project>

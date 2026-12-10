@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "gameVersion": "v0.17.3",
+  "mods": [
+    {
+      "id": "HelloMeitou",
+      "name": "HelloMeitou"
+    },
+    {
+      "id": "LastStand",
+      "name": "LastStand"
+    },
+    {
+      "id": "WhoIsTalking",
+      "name": "WhoIsTalking"
+    },
+    {
+      "id": "MiningLimits",
+      "name": "MiningLimits"
+    },
+    {
+      "id": "TownColours",
+      "name": "TownColours"
+    },
+    {
+      "id": "QuestLog",
+      "name": "QuestLog"
+    },
+    {
+      "id": "RaidCommander",
+      "name": "RaidCommander"
+    },
+    {
+      "id": "ModSettings",
+      "name": "ModSettings"
+    },
+    {
+      "id": "GuildQuests",
+      "name": "GuildQuests"
+    },
+    {
+      "id": "ItemMarkers",
+      "name": "ItemMarkers"
+    },
+    {
+      "id": "SanitationCrew",
+      "name": "SanitationCrew"
+    },
+    {
+      "id": "Gamepad",
+      "name": "Gamepad"
+    },
+    {
+      "id": "Recap",
+      "name": "Recap"
+    }
+  ]
+}

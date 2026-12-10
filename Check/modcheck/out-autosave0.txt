@@ -1,0 +1,71 @@
+data      loaded in 12624 ms
+mods      running the code of TownWalls
+mod       TownWalls: SELF TEST on: SelfTest { ShutAt = 60, AutoAt = 420, Every = 30 }
+mod       TownWalls: ready 0.2.0: shades on, strength 1, by town, burnt ruins on, new gates at night: like the town's gates, raid lockdown off, gate labels on, collision fallback on; 23 towns, 1952 wall pieces (853 new, 18 gates); settings: page with sections; on: wall shades, collision fallback, gate lock rounds, gate labels, level view and collision repair, console command 'townwalls', gate keeper and town watch; off: none
+mod       TownWalls: loaded from TownWalls (TownWalls)
+mod       TownWalls: selftest tick 0: 0 new gates loaded; held 0
+mod       TownWalls: selftest tick 30: 0 new gates loaded; held 0
+mod       TownWalls: selftest tick 60: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 90: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 120: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 150: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 180: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 210: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 240: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 270: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 300: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 330: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 360: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 390: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 420: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 450: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 480: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 510: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 540: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 570: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 0: 0 new gates loaded; held 0
+mod       TownWalls: selftest tick 30: 0 new gates loaded; held 0
+mod       TownWalls: selftest tick 60: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 90: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 120: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 150: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 180: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 210: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 240: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 270: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 300: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 330: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 360: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 390: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 420: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 450: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 480: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 510: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 540: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 570: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 0: 0 new gates loaded; held 0
+mod       TownWalls: selftest tick 30: 0 new gates loaded; held 0
+mod       TownWalls: selftest tick 60: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 90: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 120: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 150: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 180: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 210: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 240: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 270: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 300: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 330: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 360: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 390: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 420: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 450: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 480: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 510: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 540: 0 new gates loaded; held 18
+mod       TownWalls: selftest tick 570: 0 new gates loaded; held 18
+world     0 characters at the end of a run
+warning   under 64 characters the parallel phases run as one partition: thread mistakes cannot show; use a busier save
+ok        one thread, twice: every tick agrees
+ok        1 against 2 threads: every tick agrees
+PASS      600 ticks agree run to run and across thread counts
+EXIT=0 

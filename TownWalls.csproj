@@ -15,10 +15,10 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>TownWalls</AssemblyName>
     <RootNamespace>TownWalls</RootNamespace>
-    <Version>0.5.0</Version>
+    <Version>0.5.1</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <GameDir Condition="'$(GameDir)' == '' and '$(MEITOU_GAME_DIR)' != ''">$(MEITOU_GAME_DIR)</GameDir>
-    <GameDir Condition="'$(GameDir)' == ''">$(LOCALAPPDATA)\Meitou\versions\0.25.1-nightly.20261201</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">$(LOCALAPPDATA)\Meitou\versions\0.48.0</GameDir>
     <!-- The check program's folder and every bin/obj/dist are not part of the mod: a check's bin holds COPIES of game DLLs, and MSBuild would
          otherwise offer them as references ahead of GameDir (a build after a game update then compiles against the old game). -->
     <DefaultItemExcludes>$(DefaultItemExcludes);TownWallsCheck/**;WallProbe/**;**/bin/**;**/obj/**;**/dist/**</DefaultItemExcludes>

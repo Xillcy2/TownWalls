@@ -56,7 +56,7 @@ internal static class LevelView
         var host = AccessTools.TypeByName("Meitou.Game.GameHost");
         if (sync is null || host is null) return null;
         s_host = sync.GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly).FirstOrDefault(f => f.FieldType == host);
-        return AccessTools.Method(sync, "UpdateBuildings", Type.EmptyTypes);
+        return AccessTools.Method(sync, "UpdateBuildings", [typeof(bool)]);
     }
 
     internal static string? Missing() => s_host is null ? "BuildingSync's GameHost field" : null;

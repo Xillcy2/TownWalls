@@ -377,12 +377,13 @@ void CheckWalls()
     {
         harmony.Patch(WallFilter.Target()!, postfix: new HarmonyMethod(typeof(WallFilter), nameof(WallFilter.Postfix)));
         var reg = new BuildingRegistry();
+        using var world = new Meitou.Simulation.World(new Meitou.Simulation.WorldSettings { Seed = 1 }, new Meitou.Simulation.OpenGroundWalkability((_, _) => 0));
         BuildSite Site(string id, bool destroyed) => new() { Id = id, Record = "3004-Walls.mod", Materials = [], Target = 2, Progress = destroyed ? 0 : 2,
             Complete = true, Destroyed = destroyed };
         reg.Add(Site("1.1:a", false));
         reg.Add(Site("1.1:b", true));
         reg.Add(Site("9-zone1.1-INGAME", false));
-        IReadOnlyList<BuildingSnapshot> Published() => (IReadOnlyList<BuildingSnapshot>)WallFilter.Target()!.Invoke(reg, null)!;
+        IReadOnlyList<BuildingSnapshot> Published() => (IReadOnlyList<BuildingSnapshot>)WallFilter.Target()!.Invoke(reg, [world])!;
         Check(Published().Count == 3, "walls: a registry this mod has no pieces in is left as it is");
         WallFilter.Set(reg, ["1.1:a", "1.1:b"]);
         var shown = Published();

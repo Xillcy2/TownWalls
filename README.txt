@@ -69,13 +69,16 @@ Install
 - Works with new games and existing saves (the new walls appear when you load).
 
 Compatibility
-- Requires Meitou 0.25.1 or newer (built and checked offline against 0.25.1-nightly.20261201).
+- Requires Meitou 0.48.0 or newer (built and tested on 0.48.0).
 - The map part is made against the base game: mods that rebuild these towns (move or add buildings) may put a building where a new wall
   stands; "townwalls conflicts" in the console lists them.
 - Town Colours and other mods that colour buildings: no conflict (walls are left alone by Town Colours).
 - Removing the mod: Meitou places town buildings from the map files, not from saves, so the walls go with the mod; a save made with it keeps
   only harmless entries for them. What broke is kept in the mod's own save data only: without the mod (or with breakable walls off) every
   wall is whole.
+
+Version 0.5.1: made for Meitou 0.48.0. Newer versions of the game changed two calls this mod uses, so walls that raiders break did not show as
+broken and the check for other map mods did not run. Both work again. Needs Meitou 0.48.0 or newer.
 
 Version 0.5.0: faction banners on original and new walls for the supported owners, clear-doorway gate repairs and close checks,
 perimeter state in the Alt gate labels, and preservation of 0.2.0 gate orders when the mod save is loaded. The map geometry is unchanged.

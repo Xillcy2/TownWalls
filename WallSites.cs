@@ -642,7 +642,7 @@ internal sealed class WallKeeper(PopulationData? data)
 }
 
 /// <summary>
-/// A postfix on the registry's internal <c>BuildingRegistry.Published()</c>, the list of sites the host sees each frame: this mod's pieces are left out
+/// A postfix on the registry's internal <c>BuildingRegistry.Published(World)</c>, the list of sites the host sees each frame: this mod's pieces are left out
 /// while they stand whole, so the host keeps drawing the map's own wall and nothing is rebuilt for them; a broken piece is shown (rubble, a walking-map
 /// gap) unless the host's look at the world found another building there (<see cref="LevelView.Mismatched"/>). The filtered list is cached on the
 /// registry's own cached list (rebuilt by the registry only when a site changed), so the frames between cost one comparison; a new list is returned,
@@ -662,10 +662,10 @@ internal static class WallFilter
     internal static void Set(BuildingRegistry registry, IEnumerable<string> keys) =>
         s_states.GetOrCreateValue(registry).Ours = new HashSet<string>(keys, StringComparer.Ordinal);
 
-    internal static MethodBase? Target() => AccessTools.Method(typeof(BuildingRegistry), "Published", Type.EmptyTypes);
+    internal static MethodBase? Target() => AccessTools.Method(typeof(BuildingRegistry), "Published", [typeof(World)]);
 
     internal static string? Missing() =>
-        Target() is MethodInfo m && m.ReturnType != typeof(IReadOnlyList<BuildingSnapshot>) ? "BuildingRegistry.Published() returning IReadOnlyList<BuildingSnapshot>" : null;
+        Target() is MethodInfo m && m.ReturnType != typeof(IReadOnlyList<BuildingSnapshot>) ? "BuildingRegistry.Published(World) returning IReadOnlyList<BuildingSnapshot>" : null;
 
     public static void Postfix(BuildingRegistry __instance, ref IReadOnlyList<BuildingSnapshot> __result)
     {

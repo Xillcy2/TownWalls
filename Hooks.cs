@@ -26,13 +26,13 @@ internal static class Hooks
     internal static readonly Hook Labels = new("gate labels", "Meitou.Game.Ui.GroundItemPicks.AddItemLabels(List<UiControl>)",
         GateLabels.Target, Postfix: new HarmonyMethod(typeof(GateLabels), nameof(GateLabels.Postfix)), Also: GateLabels.Missing);
 
-    internal static readonly Hook Level = new("level view", "Meitou.Game.Host.WorldSync.BuildingSync.UpdateBuildings()",
+    internal static readonly Hook Level = new("level view", "Meitou.Game.Host.WorldSync.BuildingSync.UpdateBuildings(bool)",
         LevelView.Target, Postfix: new HarmonyMethod(typeof(LevelView), nameof(LevelView.Postfix)), Also: LevelView.Missing);
 
     internal static readonly Hook Console = new("console command 'townwalls'", "Meitou.Game.DevTools.DevConsoleHost.RegisterConsoleCommands()",
         TownWallsConsole.Target, Postfix: new HarmonyMethod(typeof(TownWallsConsole), nameof(TownWallsConsole.AfterRegister)), Also: TownWallsConsole.Missing);
 
-    internal static readonly Hook Sites = new("wall sites hidden while whole", "Meitou.Simulation.Construction.BuildingRegistry.Published()",
+    internal static readonly Hook Sites = new("wall sites hidden while whole", "Meitou.Simulation.Construction.BuildingRegistry.Published(World)",
         WallFilter.Target, Postfix: new HarmonyMethod(typeof(WallFilter), nameof(WallFilter.Postfix)), Also: WallFilter.Missing);
 
     internal static readonly Hook Strikes = new("only the town's enemies break its walls",

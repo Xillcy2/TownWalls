@@ -376,6 +376,8 @@ void CheckWalls()
     try
     {
         harmony.Patch(WallFilter.Target()!, postfix: new HarmonyMethod(typeof(WallFilter), nameof(WallFilter.Postfix)));
+        harmony.Patch(WallFilter.PlacesTarget()!, postfix: new HarmonyMethod(typeof(WallFilter), nameof(WallFilter.PlacesPostfix)));
+        harmony.Patch(WallFilter.RevisionsTarget()!, postfix: new HarmonyMethod(typeof(WallFilter), nameof(WallFilter.RevisionsPostfix)));
         var reg = new BuildingRegistry();
         using var world = new Meitou.Simulation.World(new Meitou.Simulation.WorldSettings { Seed = 1 }, new Meitou.Simulation.OpenGroundWalkability((_, _) => 0));
         BuildSite Site(string id, bool destroyed) => new() { Id = id, Record = "3004-Walls.mod", Materials = [], Target = 2, Progress = destroyed ? 0 : 2,
@@ -384,20 +386,39 @@ void CheckWalls()
         reg.Add(Site("1.1:b", true));
         reg.Add(Site("9-zone1.1-INGAME", false));
         IReadOnlyList<BuildingSnapshot> Published() => (IReadOnlyList<BuildingSnapshot>)WallFilter.Target()!.Invoke(reg, [world])!;
+        // What the replay recorder and a server's sends do (SpatialLists.SplitBuildings): every place must lead to a building of the shown list, once each.
+        void Step(string when)
+        {
+            var list = Published();
+            var places = (IReadOnlyDictionary<int, List<int>>)WallFilter.PlacesTarget()!.Invoke(reg, [])!;
+            Check(places.Values.SelectMany(x => x).Order().SequenceEqual(Enumerable.Range(0, list.Count)), $"walls: the replay's places fit the shown list {when}");
+        }
+        long Revisions() => ((IReadOnlyDictionary<int, long>)WallFilter.RevisionsTarget()!.Invoke(reg, [])!).Values.Sum();
+        Step("without pieces");
         Check(Published().Count == 3, "walls: a registry this mod has no pieces in is left as it is");
         WallFilter.Set(reg, ["1.1:a", "1.1:b"]);
         var shown = Published();
         Check(shown.Select(x => x.Id).SequenceEqual(["1.1:b", "9-zone1.1-INGAME"]), $"walls: the whole piece is not shown, the broken one and the player's site are ({string.Join(", ", shown.Select(x => x.Id))})");
+        Step("with a whole piece left out");
         Check(ReferenceEquals(Published(), shown), "walls: the shown list is kept between frames while nothing changed");
         reg.Find("1.1:a")!.Destroyed = true;
         reg.Changed();
         Check(Published().Any(x => x.Id == "1.1:a"), "walls: a piece that breaks is shown");
+        Step("after a piece broke");
+        long revisions = Revisions();
         LevelView.Mismatched = new HashSet<string>(["1.1:b"], StringComparer.Ordinal);
         Check(Published().All(x => x.Id != "1.1:b"), "walls: a broken piece the world does not hold as placed is never shown");
+        Step("with a mismatched piece");
+        Check(Revisions() != revisions, "walls: the zones are sent again when a piece is hidden though no site changed");
         LevelView.Mismatched = new HashSet<string>(StringComparer.Ordinal);
         reg.Find("1.1:a")!.Destroyed = false;
         reg.Changed();
         Check(Published().All(x => x.Id != "1.1:a"), "walls: a rebuilt piece is taken off again (the map's own wall shows)");
+        Step("after a rebuild");
+        reg.Add(Site("9-zone1.2-INGAME", false));
+        Step("after a building was added (a house bought)");
+        WallFilter.Set(reg, []);
+        Step("with no pieces any more");
     }
     catch (Exception e)
     {

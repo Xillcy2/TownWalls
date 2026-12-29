@@ -78,9 +78,15 @@ public sealed class TownWallsMod : IMod
                 continue;
             }
 
-            if ((hook == Hooks.Sites || hook == Hooks.Strikes) && WallCatalog.Pieces.Count == 0)
+            if ((hook == Hooks.Sites || hook == Hooks.SitePlaces || hook == Hooks.SiteRevisions || hook == Hooks.Strikes) && WallCatalog.Pieces.Count == 0)
             {
                 off.Add($"{hook.Name} (no breakable pieces: {WallCatalog.Summary})");
+                continue;
+            }
+
+            if (hook == Hooks.Sites && !(applied.Contains(Hooks.SitePlaces) && applied.Contains(Hooks.SiteRevisions)))
+            {
+                off.Add($"{hook.Name} (the replay's places cannot follow it)");
                 continue;
             }
 

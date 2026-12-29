@@ -35,6 +35,13 @@ internal static class Hooks
     internal static readonly Hook Sites = new("wall sites hidden while whole", "Meitou.Simulation.Construction.BuildingRegistry.Published(World)",
         WallFilter.Target, Postfix: new HarmonyMethod(typeof(WallFilter), nameof(WallFilter.Postfix)), Also: WallFilter.Missing);
 
+    // These two go on before Sites: the shown list may never be handed out without them.
+    internal static readonly Hook SitePlaces = new("wall sites in the replay's places", "Meitou.Simulation.Construction.BuildingRegistry.PublishedZonePlaces()",
+        WallFilter.PlacesTarget, Postfix: new HarmonyMethod(typeof(WallFilter), nameof(WallFilter.PlacesPostfix)), Also: WallFilter.PlacesMissing);
+    internal static readonly Hook SiteRevisions = new("wall sites in the replay's revisions",
+        "Meitou.Simulation.Construction.BuildingRegistry.PublishedZoneRevisions()", WallFilter.RevisionsTarget,
+        Postfix: new HarmonyMethod(typeof(WallFilter), nameof(WallFilter.RevisionsPostfix)), Also: WallFilter.RevisionsMissing);
+
     internal static readonly Hook Strikes = new("only the town's enemies break its walls",
         "Meitou.Simulation.Combat.CombatSystem.StrikeWall(World, BuildSite, float, int)", WallStrikes.Target,
         Prefix: new HarmonyMethod(typeof(WallStrikes), nameof(WallStrikes.Prefix)));
@@ -44,7 +51,7 @@ internal static class Hooks
     internal static readonly Hook BannerRedraw = new("refresh faction wall banners", "ObjectStreamer.Update",
         WallBanners.UpdateTarget, Postfix: new HarmonyMethod(typeof(WallBanners), nameof(WallBanners.AfterUpdate)), Also: WallBanners.MissingReload);
 
-    internal static readonly Hook[] All = [Shade, Rounds, Labels, Level, Console, Sites, Strikes, BannerLay, BannerRedraw];
+    internal static readonly Hook[] All = [Shade, Rounds, Labels, Level, Console, SitePlaces, SiteRevisions, Sites, Strikes, BannerLay, BannerRedraw];
 
     internal static string? Problem(Hook hook)
     {

@@ -647,6 +647,9 @@ internal sealed class WallKeeper(PopulationData? data)
 /// gap) unless the host's look at the world found another building there (<see cref="LevelView.Mismatched"/>). The filtered list is cached on the
 /// registry's own cached list (rebuilt by the registry only when a site changed), so the frames between cost one comparison; a new list is returned,
 /// the registry's is never changed.
+/// Since Meitou 0.57 the replay recorder and a server's sends read that list by the places in <c>PublishedZonePlaces()</c> and send a zone again only
+/// when <c>PublishedZoneRevisions()</c> moved. Both speak of the registry's own list, so they are put in step with the shown one here
+/// (<see cref="PlacesPostfix"/>, <see cref="RevisionsPostfix"/>); without that a zone reads the wrong building or runs past the end (a crash).
 /// </summary>
 internal static class WallFilter
 {
@@ -655,6 +658,16 @@ internal static class WallFilter
         public volatile HashSet<string> Ours = new(StringComparer.Ordinal);
         public object? In, OursIn, HiddenIn;
         public IReadOnlyList<BuildingSnapshot>? Out;
+        /// <summary>The last list handed out was the shown one, not the registry's own.</summary>
+        public bool Filtered;
+        /// <summary>For each place of the registry's list its place in the shown one, -1 when left out.</summary>
+        public int[] PlaceOf = [];
+        /// <summary>How often what is left out changed for another reason than a site.</summary>
+        public long Epoch;
+        public object? PlacesIn, PlacesFor, RevisionsIn;
+        public long RevisionsEpoch = -1;
+        public Dictionary<int, List<int>>? Places;
+        public Dictionary<int, long>? Revisions;
     }
 
     static readonly ConditionalWeakTable<BuildingRegistry, State> s_states = new();
@@ -667,13 +680,67 @@ internal static class WallFilter
     internal static string? Missing() =>
         Target() is MethodInfo m && m.ReturnType != typeof(IReadOnlyList<BuildingSnapshot>) ? "BuildingRegistry.Published(World) returning IReadOnlyList<BuildingSnapshot>" : null;
 
+    internal static MethodBase? PlacesTarget() => AccessTools.Method(typeof(BuildingRegistry), "PublishedZonePlaces", Type.EmptyTypes);
+
+    internal static string? PlacesMissing() => PlacesTarget() is MethodInfo m && m.ReturnType != typeof(IReadOnlyDictionary<int, List<int>>)
+        ? "BuildingRegistry.PublishedZonePlaces() returning IReadOnlyDictionary<int, List<int>>" : null;
+
+    internal static MethodBase? RevisionsTarget() => AccessTools.Method(typeof(BuildingRegistry), "PublishedZoneRevisions", Type.EmptyTypes);
+
+    internal static string? RevisionsMissing() => RevisionsTarget() is MethodInfo m && m.ReturnType != typeof(IReadOnlyDictionary<int, long>)
+        ? "BuildingRegistry.PublishedZoneRevisions() returning IReadOnlyDictionary<int, long>" : null;
+
+    /// <summary>The places of the shown list in each zone, in the registry's order. Kept while the registry's places and the shown list are the same.</summary>
+    public static void PlacesPostfix(BuildingRegistry __instance, ref IReadOnlyDictionary<int, List<int>> __result)
+    {
+        if (!s_states.TryGetValue(__instance, out var state) || !state.Filtered) return;
+        if (!ReferenceEquals(state.PlacesIn, __result) || !ReferenceEquals(state.PlacesFor, state.Out) || state.Places is null)
+        {
+            var places = new Dictionary<int, List<int>>(__result.Count);
+            foreach (var (zone, all) in __result)
+            {
+                var kept = new List<int>(all.Count);
+                foreach (int i in all)
+                    if ((uint)i < (uint)state.PlaceOf.Length && state.PlaceOf[i] >= 0) kept.Add(state.PlaceOf[i]);
+                if (kept.Count > 0) places[zone] = kept;
+            }
+
+            (state.PlacesIn, state.PlacesFor, state.Places) = (__result, state.Out, places);
+        }
+
+        __result = state.Places;
+    }
+
+    /// <summary>The zones' revisions, moved also when what is left out changed though no site did, so every zone is then sent again.</summary>
+    public static void RevisionsPostfix(BuildingRegistry __instance, ref IReadOnlyDictionary<int, long> __result)
+    {
+        if (!s_states.TryGetValue(__instance, out var state) || state.Epoch == 0) return;
+        if (!ReferenceEquals(state.RevisionsIn, __result) || state.RevisionsEpoch != state.Epoch || state.Revisions is null)
+        {
+            var revisions = new Dictionary<int, long>(__result.Count);
+            foreach (var (zone, revision) in __result) revisions[zone] = revision + (state.Epoch << 40);
+            (state.RevisionsIn, state.RevisionsEpoch, state.Revisions) = (__result, state.Epoch, revisions);
+        }
+
+        __result = state.Revisions;
+    }
+
+    static bool Same(object? before, IReadOnlySet<string> now) => ReferenceEquals(before, now) || before is IReadOnlySet<string> b && b.SetEquals(now);
+
     public static void Postfix(BuildingRegistry __instance, ref IReadOnlyList<BuildingSnapshot> __result)
     {
+        State? state = null;
         try
         {
-            if (!s_states.TryGetValue(__instance, out var state)) return;
+            if (!s_states.TryGetValue(__instance, out state)) return;
             var ours = state.Ours;
-            if (ours.Count == 0) return;
+            if (ours.Count == 0)
+            {
+                if (state.Filtered) state.Epoch++;
+                state.Filtered = false;
+                return;
+            }
+
             var hidden = LevelView.Mismatched;
             if (ReferenceEquals(state.In, __result) && ReferenceEquals(state.OursIn, ours) && ReferenceEquals(state.HiddenIn, hidden) && state.Out is { } cached)
             {
@@ -681,22 +748,32 @@ internal static class WallFilter
                 return;
             }
 
-            var shown = Filter(__result, ours, hidden);
+            var placeOf = new int[__result.Count];
+            var shown = Filter(__result, ours, hidden, placeOf);
+            if (!state.Filtered || !Same(state.OursIn, ours) || !Same(state.HiddenIn, hidden)) state.Epoch++;
+            (state.PlaceOf, state.Filtered) = (placeOf, true);
             (state.In, state.OursIn, state.HiddenIn, state.Out) = (__result, ours, hidden, shown);
             __result = shown;
         }
         catch
         {
             // the list as the game made it
+            if (state is { Filtered: true }) (state.Filtered, state.Epoch) = (false, state.Epoch + 1);
         }
     }
 
     /// <summary>The sites without this mod's whole pieces and its broken ones the host must not draw.</summary>
-    internal static IReadOnlyList<BuildingSnapshot> Filter(IReadOnlyList<BuildingSnapshot> all, IReadOnlySet<string> ours, IReadOnlySet<string> hidden)
+    internal static IReadOnlyList<BuildingSnapshot> Filter(IReadOnlyList<BuildingSnapshot> all, IReadOnlySet<string> ours, IReadOnlySet<string> hidden, int[] placeOf)
     {
         var list = new List<BuildingSnapshot>(Math.Max(0, all.Count - ours.Count));
-        foreach (var s in all)
-            if (!ours.Contains(s.Id) || s.Destroyed && !hidden.Contains(s.Id)) list.Add(s);
+        for (int i = 0; i < all.Count; i++)
+        {
+            var s = all[i];
+            bool shown = !ours.Contains(s.Id) || s.Destroyed && !hidden.Contains(s.Id);
+            placeOf[i] = shown ? list.Count : -1;
+            if (shown) list.Add(s);
+        }
+
         return list;
     }
 }
